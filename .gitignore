@@ -1,0 +1,18 @@
+# Environment & secret files
+.env
+.env.*
+!.env.example
+
+# Python / Backend
+backend/venv/
+**/__pycache__/
+*.py[cod]
+backend/*.db
+
+# Node / Frontend
+Frontend/node_modules/
+Frontend/dist/
+
+# OS files
+.DS_Store
+Thumbs.db
