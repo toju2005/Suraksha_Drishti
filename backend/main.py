@@ -11,17 +11,23 @@ app = FastAPI(
     version="1.0.0",
 )
 
-cors_origins = [
-    origin.strip()
-    for origin in os.getenv(
-        "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
-    ).split(",")
-    if origin.strip()
-]
+cors_origins = list(
+    {
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "https://suraksha-drishti-rho.vercel.app",
+        *[
+            origin.strip().strip('"').strip("'")
+            for origin in os.getenv("CORS_ORIGINS", "").split(",")
+            if origin.strip()
+        ],
+    }
+)
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=cors_origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
